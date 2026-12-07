@@ -25,3 +25,14 @@ class T800(Agent):
             print("T-800 moving to protect John")
         else:
             print("T-800 can't move any closer")
+
+    def defend(self, john, t1000):
+        john_distance = abs(self.x - john.x) + abs(self.y - john.y)
+        enemy_distance = abs(self.x - t1000.x) + abs(self.y - t1000.y)
+
+        if john_distance <= 1 and enemy_distance <=1:
+            t1000.take_damage(25)
+            print("T-800 Attacked T1000!")
+            print("T-1000 health down 25!")
+        else:
+            print("T-1000 far from range!")
