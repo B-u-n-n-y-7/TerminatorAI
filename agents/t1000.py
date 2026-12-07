@@ -24,3 +24,12 @@ class T1000(Agent):
             print("T-1000 pursuing John")
         else:
             print("T-1000 can't pursue John")
+
+    def attack(self, john):
+        distance = abs(self.x - john.x) + abs(self.y - john.y)
+
+        if distance == 1:
+            john.take_damage(20)
+            print("T-1000 Attacked John!")
+        else:
+            print("John far from range!")
