@@ -20,7 +20,7 @@ class T800(Agent):
                     valid_moves.append((distance, x, y))
 
         if valid_moves:
-            best_move = max(valid_moves)
+            best_move = min(valid_moves)
             self.move(best_move[1], best_move[2], grid)
             print("T-800 moving to protect John")
         else:
