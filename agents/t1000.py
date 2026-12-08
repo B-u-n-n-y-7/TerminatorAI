@@ -21,7 +21,7 @@ class T1000(Agent):
                     paths.append(path)
 
         if paths:
-            best_path = max(paths, key=len)
+            best_path = min(paths, key=len)
             if len(best_path) > 1:
                 next_position = best_path[1]
                 self.move(next_position[0], next_position[1], grid)
