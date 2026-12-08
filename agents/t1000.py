@@ -5,25 +5,29 @@ class T1000(Agent):
         super().__init__("T-1000", x, y, health=120)
 
     def pursue(self, john, grid):
-        possible_moves = [
-            (self.x+1, self.y),
-            (self.x-1, self.y),
-            (self.x, self.y-1),
-            (self.x, self.y+1),
+        possible_targets = [
+            (john.x+1, john.y),
+            (john.x-1, john.y),
+            (john.x, john.y-1),
+            (john.x, john.y+1),
         ]
-        valid_moves = []
-        for x,y in possible_moves:
-            if grid.is_valid_position(x, y):
-                if (x,y) != (john.x, john.y):
-                    distance = abs(x-john.x)+ abs(y-john.y)
-                    valid_moves.append((distance, x, y))
+        paths = []
 
-        if valid_moves:
-            best_move = min(valid_moves)
-            self.move(best_move[1], best_move[2], grid)
-            print("T-1000 pursuing John")
+        for target in possible_targets:
+            if grid.is_valid_position(*target):
+                path = grid.find_path((self.x, self.y), target)
+
+                if path is not None:
+                    paths.append(path)
+
+        if paths:
+            best_path = max(paths, key=len)
+            if len(best_path) > 1:
+                next_position = best_path[1]
+                self.move(next_position[0], next_position[1], grid)
+            print("T1000 Pursuing John!")
         else:
-            print("T-1000 can't pursue John")
+            print("John far from range!")
 
     def attack(self, john):
         distance = abs(self.x - john.x) + abs(self.y - john.y)
