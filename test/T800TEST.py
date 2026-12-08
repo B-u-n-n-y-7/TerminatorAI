@@ -5,11 +5,18 @@ from agents.t800 import T800
 
 grid = Grid()
 
-grid.add_obstacle(5,5)
-grid.add_obstacle(5,6)
+grid.add_obstacle(5,8)
+grid.add_obstacle(5,9)
+grid.add_obstacle(5,10)
+grid.add_obstacle(5,11)
 
-john = John(10, 10)
-t800 = T800(2,2)
+john = John(8, 9)
+t800 = T800(2,9)
+
+for step in range(9):
+    print(f"\nStep {step+1}")
+    t800.protect(john, grid)
+    t800.display_status()
 
 print("Before protection")
 john.display_status()
