@@ -15,8 +15,8 @@ grid.add_obstacle(8,11)
 grid.set_safe_zone(18,18)
 
 john = John(10,10)
-t800 = T800(8,10)
-t1000 = T1000(3,10)
+t800 = T800(10,9)
+t1000 = T1000(10,11)
 
 john.health = 100
 

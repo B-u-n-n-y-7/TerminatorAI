@@ -6,10 +6,15 @@ class Grid:
         self.height = height
         self.obstacles = []
         self.safe_zone = None
+        self.hazards = []
 
     def add_obstacle(self, x, y):
         if self.is_valid_position(x,y):
             self.obstacles.append((x,y))
+
+    def add_hazard(self, x, y):
+        if self.is_valid_position(x,y):
+            self.hazards.append((x,y))
 
     def is_valid_position(self, x, y):
         return 0<= x < self.width and 0<= y < self.height and (x, y) not in self.obstacles
@@ -20,6 +25,8 @@ class Grid:
             for x in range(self.width):
                 if (x,y) in self.obstacles:
                     row += "# "
+                elif (x,y) in self.hazards:
+                    row +="H "
                 elif (x, y) == self.safe_zone:
                     row +="S "
                 else:

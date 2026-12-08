@@ -45,6 +45,10 @@ class Simulation:
             self.t800.defend(self.john, self.t1000)
         if self.t1000.is_alive() and self.john.is_alive():
             self.t1000.attack(self.john)
+        for agent in [self.john, self.t800, self.t1000]:
+            if (agent.x, agent.y) in self.grid.hazards:
+                agent.take_damage(5)
+                print(f"{agent.name} stepped on a mine!")
 
         self.john.display_status()
         self.t800.display_status()
