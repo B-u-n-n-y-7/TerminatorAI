@@ -1,3 +1,5 @@
+from collections import deque
+
 class Grid:
     def __init__(self, width=20, height=20):
         self.width = width
@@ -20,3 +22,27 @@ class Grid:
                 else:
                     row += "."
             print(row)
+
+    def find_path(self,start,goal):
+        queue = deque([[start]])
+        visited = {start}
+
+        while queue:
+            path = queue.popleft()
+            current = path[-1]
+
+            if current == goal:
+                return path
+            x, y = current
+            neighbors = [
+                (x+1, y),
+                (x-1, y),
+                (x, y+1),
+                (x, y-1),
+            ]
+            for neighbour in neighbors:
+                if neighbour not in visited and self.is_valid_position(*neighbour):
+                    visited.add(neighbour)
+                    new_path = path + [neighbour]
+                    queue.append(new_path)
+        return None
