@@ -12,10 +12,13 @@ grid.add_obstacle(5,7)
 grid.add_obstacle(8,8)
 grid.add_obstacle(8,9)
 grid.add_obstacle(8,11)
+grid.set_safe_zone(18,18)
 
 john = John(10,10)
 t800 = T800(8,10)
 t1000 = T1000(3,10)
+
+john.health = 40
 
 simulation = Simulation(grid, john, t800, t1000)
 

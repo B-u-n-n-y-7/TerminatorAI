@@ -5,6 +5,7 @@ class Grid:
         self.width = width
         self.height = height
         self.obstacles = []
+        self.safe_zone = None
 
     def add_obstacle(self, x, y):
         if self.is_valid_position(x,y):
@@ -19,6 +20,8 @@ class Grid:
             for x in range(self.width):
                 if (x,y) in self.obstacles:
                     row += "# "
+                elif (x, y) == self.safe_zone:
+                    row +="S "
                 else:
                     row += "."
             print(row)
@@ -46,3 +49,9 @@ class Grid:
                     new_path = path + [neighbour]
                     queue.append(new_path)
         return None
+
+    def set_safe_zone(self, x,y):
+        if self.is_valid_position(x,y):
+            self.safe_zone = (x,y)
+            return True
+        return False

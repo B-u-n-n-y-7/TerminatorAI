@@ -21,3 +21,14 @@ class John(Agent):
             best_move = max(valid_moves)
             self.move(best_move[1], best_move[2], grid)
             print("John is escaping threat!")
+
+    def move_to_safe_zone(self, grid):
+        if grid.safe_zone is None:
+            print("No Safe zone available!")
+            return
+
+        path = grid.find_path((self.x, self.y), grid.safe_zone)
+        if path is not None and len(path) > 1:
+            next_position = path[1]
+            self.move(next_position[0], next_position[1], grid)
+            print("John is running to safe zone!")
