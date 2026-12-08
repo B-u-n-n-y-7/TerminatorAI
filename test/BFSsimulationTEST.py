@@ -18,7 +18,7 @@ john = John(10,10)
 t800 = T800(8,10)
 t1000 = T1000(3,10)
 
-john.health = 40
+john.health = 100
 
 simulation = Simulation(grid, john, t800, t1000)
 
