@@ -22,4 +22,4 @@ john.health = 40
 
 simulation = Simulation(grid, john, t800, t1000)
 
-simulation.run(max_steps=10)
+simulation.run(max_steps=20)

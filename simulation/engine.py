@@ -1,4 +1,5 @@
 from agents.agent import Agent
+from environment.grid import Grid
 
 
 class Simulation:
@@ -8,6 +9,7 @@ class Simulation:
         self.t800 = t800
         self.t1000 = t1000
         self.steps = 0
+        self.john_reached_safe_zone = False
         self.initial_health = {
             "John Connor": john.health,
             "T-800": t800.health,
@@ -54,6 +56,10 @@ class Simulation:
             distance = abs(agent.x - old_x)+abs(agent.y - old_y)
             self.distane_travelled[agent.name] += distance
 
+        if self.grid.safe_zone == (self.john.x, self.john.y):
+            self.john_reached_safe_zone = True
+            print("\nJohn Connor is safe!")
+
     def display_results(self):
         print("\nSimulation Results:")
         print(f"Total Steps Survived: {self.steps}")
@@ -86,6 +92,10 @@ class Simulation:
                 break
 
             self.run_step()
+
+            if self.john_reached_safe_zone:
+                print("\nJohn Connor made it alive!")
+                break
 
         print("\nSimulation Complete!")
         print(f"Total Steps: {self.steps}")
