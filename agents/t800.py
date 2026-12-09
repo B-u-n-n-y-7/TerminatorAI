@@ -11,14 +11,20 @@ class T800(Agent):
             (john.x, john.y+1),
             (john.x, john.y-1),
         ]
-        paths = []
+        safe_paths = []
+        fallback_paths = []
 
         for target in possible_targets:
             if grid.is_valid_position(*target):
-                path = grid.find_path((self.x, self.y), target)
+                safe_path = grid.find_path((self.x, self.y), target, moving_agent=self, avoid_hazards=True)
+                if safe_path is not None:
+                    safe_paths.append(safe_path)
+                else:
+                    fallback_path = grid.find_path((self.x, self.y), target, moving_agent=self)
+                    if fallback_path is not None:
+                        fallback_paths.append(fallback_path)
 
-                if path is not None:
-                    paths.append(path)
+        paths = safe_paths if safe_paths else fallback_paths
 
         if paths:
             best_path = min(paths, key=len)

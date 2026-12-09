@@ -8,6 +8,9 @@ class Simulation:
         self.john = john
         self.t800 = t800
         self.t1000 = t1000
+        self.grid.register_agents(john)
+        self.grid.register_agents(t800)
+        self.grid.register_agents(t1000)
         self.steps = 0
         self.john_reached_safe_zone = False
         self.initial_health = {

@@ -6,11 +6,12 @@ class Agent:
         self.health = health
 
     def move(self, new_x, new_y, grid):
-        if grid.is_valid_position(new_x, new_y):
+        if grid.can_move_to(new_x, new_y, self):
             self.x = new_x
             self.y = new_y
             return True
         return False
+
     def take_damage(self, damage):
         self.health -= damage
 
