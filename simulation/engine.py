@@ -36,7 +36,7 @@ class Simulation:
         print(f"\nSimulation Step{self.steps}.")
 
         if self.john.is_alive() and self.t1000.is_alive():
-            if self.john.health <= 40:
+            if self.john.health <= 60:
                 self.john.move_to_safe_zone(self.grid)
             else:
                 self.john.evade(self.t1000.x, self.t1000.y, self.grid)
